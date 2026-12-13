@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Banner — Turn-Based Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">⚑</span> TIDEBOUND BANNER</div>
+    <div id="mission-label">Mission 1 · The Salt Ford</div>
+    <div id="round-label">Round 1</div>
+    <div class="top-actions">
+      <button id="btn-help" class="chip">? Help (H)</button>
+      <button id="btn-sound" class="chip">♪ Sound on</button>
+      <button id="btn-restart" class="chip">↺ Restart</button>
+    </div>
+  </header>
+  <main id="layout">
+    <aside id="left-panel" class="panel">
+      <h2 id="objective-title">Objective</h2>
+      <p id="objective-text">Defeat every raider. Keep your banner standing.</p>
+      <div id="unit-card"></div>
+      <div id="preview-card"></div>
+      <h2>Battle log</h2>
+      <div id="log"></div>
+    </aside>
+    <section id="board-wrap">
+      <canvas id="board" width="768" height="576"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="overlay" class="hidden"></div>
+    </section>
+    <aside id="right-panel" class="panel">
+      <h2>Turn order</h2>
+      <div id="turn-order"></div>
+      <h2>Terrain</h2>
+      <ul id="terrain-legend">
+        <li><span class="sw forest"></span>Forest — move 2, +2 DEF, −15% to be hit</li>
+        <li><span class="sw hill"></span>Hill — move 2, +1 DEF, +2 ATK from above</li>
+        <li><span class="sw fort"></span>Fort — +3 DEF, heals 4 HP each round</li>
+        <li><span class="sw water"></span>Water &amp; rock — impassable</li>
+      </ul>
+      <h2>Forces</h2>
+      <div id="forces"></div>
+    </aside>
+  </main>
+  <footer id="actionbar">
+    <div id="hint">Select the highlighted unit, click a blue tile to move, then strike a red target.</div>
+    <div id="actions"></div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
